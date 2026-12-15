@@ -127,18 +127,35 @@
       .bar .btn { min-height: 44px; padding: 0 20px; font-size: .88rem; }
       .bar-actions { flex: none; }
       @media (min-width: 960px) { nav.main { display: flex; } }
+      /* Mobile header: two rows on a solid dark ground. The brand gets its
+         own row — large, bold, cream-on-burgundy so both words stay readable
+         over any hero photo — and the عربي pill + WhatsApp button get a full
+         row below with a clear 12px gap, so nothing crowds or clips at
+         390px or 360px. */
       @media (max-width: 560px) {
-        .bar { gap: var(--s2); height: 60px; }
-        .brand { font-size: 1.02rem; letter-spacing: .02em; min-width: 0; }
-        .bar-actions { gap: 6px; }
-        .langbtn { min-height: 40px; padding: 0 13px; font-size: .88rem; }
-        .bar .btn { min-height: 40px; padding: 0 14px; font-size: .82rem; gap: 6px; }
-        .bar .btn svg { width: 15px; height: 15px; }
+        header, header.scrolled {
+          background: rgba(42, 13, 18, .96);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 1px 0 rgba(233, 217, 184, .22);
+        }
+        .bar { flex-wrap: wrap; height: auto; padding: 14px 0 12px; row-gap: 12px; column-gap: var(--s3); }
+        .brand, header.scrolled .brand {
+          width: 100%; text-align: center; min-width: 0;
+          font-size: 1.34rem; font-weight: 700; letter-spacing: .06em; line-height: 1.2;
+          color: #faf5ec;
+        }
+        .brand span, header.scrolled .brand span { color: var(--gold-bright); }
+        .bar-actions { width: 100%; gap: 12px; }
+        .langbtn, header.scrolled .langbtn {
+          min-height: 44px; padding: 0 18px; font-size: .95rem; flex: none;
+          color: #faf5ec; border-color: rgba(250, 245, 236, .6);
+        }
+        .bar .btn { min-height: 44px; padding: 0 18px; font-size: .9rem; flex: 1; }
       }
       @media (max-width: 380px) {
-        .brand { font-size: .94rem; }
-        .bar .btn { padding: 0 12px; }
-        .langbtn { padding: 0 11px; }
+        .brand, header.scrolled .brand { font-size: 1.22rem; }
+        .bar .btn { padding: 0 14px; }
+        .langbtn, header.scrolled .langbtn { padding: 0 15px; }
       }
 
       /* ---------- Hero (alone on first screen) ---------- */
